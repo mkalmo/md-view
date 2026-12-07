@@ -1,0 +1,93 @@
+/*
+ * The look of the Article DB summary page (Bootstrap 5.3, dark theme),
+ * without Bootstrap itself. Edit the variables to change font and line length.
+ */
+:root {
+    --font: "Times New Roman", "DejaVu Serif", serif;   /* as in md_to_pdf.sh */
+    --mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+            "Courier New", monospace;
+    --font-size: 2rem;      /* 32px; headings scale with it */
+    --line-height: 1.5;
+    --space: calc(var(--font-size) / 0.875);  /* spacing unit: 16px at 14px text */
+    --max-width: 80rem;         /* line length */
+
+    --bg: #212529;
+    --fg: #dee2e6;
+    --fg-secondary: rgba(222, 226, 230, 0.75);
+    --link: #6ea8fe;
+    --link-hover: #8bb9fe;
+    --code: #e685b5;
+    --border: #495057;
+    --bg-tertiary: #2b3035;
+
+    color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+    margin: 0;
+    padding: calc(0.5 * var(--space)) calc(0.75 * var(--space));
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    -webkit-font-smoothing: antialiased;
+}
+
+.article { max-width: var(--max-width); margin: 0 auto; }
+
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    margin-bottom: calc(0.5 * var(--space));
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* The first heading is the title, like the summary page's <h1 class="fs-5 mb-3">. */
+.article > h1:first-child { font-size: 1.43em; margin-bottom: var(--space); }
+
+h1, h2 { font-size: 1.15em; margin-top: var(--space); }
+h3, h4, h5, h6 { font-size: 1.03em; margin-top: calc(0.75 * var(--space)); }
+
+.article > :first-child { margin-top: 0; }
+.article > :last-child { margin-bottom: 0; }
+
+p, ul, ol, dl, pre, blockquote, table { margin-top: 0; margin-bottom: var(--space); }
+ul, ol { padding-left: calc(2 * var(--space)); }
+ul ul, ul ol, ol ul, ol ol { margin-bottom: 0; }
+
+a { color: var(--link); text-decoration: underline; }
+a:hover { color: var(--link-hover); }
+
+strong, b { font-weight: bolder; }
+
+code, pre, kbd { font-family: var(--mono); font-size: 0.875em; }
+code { color: var(--code); word-wrap: break-word; }
+pre { display: block; overflow: auto; }
+pre code { color: inherit; font-size: inherit; word-break: normal; }
+
+blockquote {
+    margin-left: 0;
+    padding-left: var(--space);
+    border-left: 0.25rem solid var(--border);
+    color: var(--fg-secondary);
+}
+
+hr {
+    margin: var(--space) 0;
+    border: 0;
+    border-top: 1px solid;
+    opacity: 0.25;
+}
+
+table { border-collapse: collapse; }
+th, td { padding: calc(0.25 * var(--space)) calc(0.5 * var(--space)); border-bottom: 1px solid var(--border); }
+th { text-align: inherit; font-weight: bold; }
+
+img { max-width: 100%; }
+
+::selection { background: #3d5a80; }

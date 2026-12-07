@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the viewer with the project's virtualenv.
+dir=$(dirname "$(readlink -f "$0")")
+exec "$dir/.venv/bin/python" "$dir/md_view.py" "$@"

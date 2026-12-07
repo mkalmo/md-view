@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Markdown Viewer
+Exec=/home/mkalmo/git/md-view/md-view %f
+MimeType=text/markdown;
+Icon=text-x-generic
+Terminal=false
+Categories=Utility;Viewer;
